@@ -1,0 +1,10 @@
+{
+  "description": "Explore a visual page with images and video to make content more engaging and easier to understand.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

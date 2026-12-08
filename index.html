@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaigai | Wallpaper and Wall Stickers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="f/a/001.jpg">
+<style>
+/* VOICE: calm, warm home-décor showroom
+   IDEA: a walk through one house, wall by wall, as you scroll
+   PICTURE: your own install films scrubbed by scroll, then real room photos in 3D depth
+   COLOUR and TYPE: ivory plaster, sage, terracotta; Outfit headings, Instrument Sans body
+   LAYOUT: two film chapters, a 3D room walk, a drag-to-hang strip, rooms, collection, cart */
+:root{color-scheme:light dark;--bg:#f7f3ea;--panel:#fffdf8;--ink:#22261f;--mute:#596053;--line:#e1dacb;--sage:#4b6650;--sage-bg:#e1e9da;--terra:#b5573a;--terra-d:#97452c}
+@supports (color:light-dark(red,red)){:root{--bg:light-dark(#f7f3ea,#151713);--panel:light-dark(#fffdf8,#1f221d);--ink:light-dark(#22261f,#ece8de);--mute:light-dark(#596053,#b4b3a7);--line:light-dark(#e1dacb,#353a31);--sage:light-dark(#4b6650,#a9c2a4);--sage-bg:light-dark(#e1e9da,#2a3428)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:112px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #4b6650;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:4px;border:1px solid transparent;font-weight:600;white-space:nowrap;background:none}
+.pri{background:var(--terra);color:#fff}.pri:hover{background:var(--terra-d)}
+.lite{background:rgba(255,253,248,.92);color:#22261f;border-color:rgba(34,38,31,.12)}
+.ghost{border-color:var(--line);background:var(--panel)}
+.wide{width:100%}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:26px}
+.sec-h h2{font-size:clamp(32px,3.8vw,48px)}
+.sec-h p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+/* header */
+.hrow{display:flex;align-items:center;gap:14px;padding:10px max(4vw,14px)}
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;min-height:32px;padding:2px 12px;background:#22261f;color:#f3efe6;font-size:13px;font-weight:500;text-align:center}
+.bar button{border:0;background:none;color:#f3efe6;min-height:32px;padding:0 6px;font-size:13px;text-decoration:underline}
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;flex-direction:column;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.logo{display:flex;align-items:center;gap:8px;font:600 22px Outfit,sans-serif;color:var(--ink);background:none;border:0;padding:0;min-height:44px}
+.logo svg{width:28px;height:28px}
+.nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav button{min-height:44px;padding:0 12px;border:0;background:none;color:var(--mute);font-weight:500;border-radius:4px}
+.nav button:hover{color:var(--ink)}.nav button[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.cartb{position:relative;width:46px;height:46px;border-radius:4px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center}
+.cartb svg{width:22px;height:22px}
+.cartb b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:4px;background:var(--terra);color:#fff;font:600 12px/20px "Instrument Sans",sans-serif}
+/* film chapters */
+.chap{position:relative;background:#1d1f1a}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1600px}
+.stage{position:absolute;inset:0;overflow:hidden;transform-origin:50% 60%;will-change:transform;background:#e9e2d4}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,22,18,.5),rgba(20,22,18,0) 52%),linear-gradient(0deg,rgba(20,22,18,.22),rgba(20,22,18,0) 30%);pointer-events:none}
+.ov{position:absolute;z-index:3;opacity:0;visibility:hidden}
+.hero{left:max(5vw,18px);top:clamp(136px,20vh,214px);max-width:620px;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero h1{font-size:clamp(42px,5.8vw,74px)}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:12px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#f6f1e8}
+.hero-kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.hero-cycle{display:block;height:1.05em;overflow:hidden;color:#f0c2a6}
+.hero-cycle span{display:block;animation:heroWords 8s cubic-bezier(.76,0,.24,1) infinite}
+@keyframes heroWords{
+ 0%,24%{transform:translateY(0)}
+ 31%,57%{transform:translateY(-1.05em)}
+ 64%,90%{transform:translateY(-2.1em)}
+ 97%,100%{transform:translateY(-3.15em)}
+}
+.hero p{font-size:18px;max-width:40ch;margin:16px 0 24px;color:#f6f1e8}
+.hero-proof{display:flex;align-items:center;gap:10px;margin-top:20px;width:max-content;max-width:100%;padding:7px 12px 7px 7px;border:1px solid rgba(255,255,255,.3);border-radius:6px;background:rgba(26,28,23,.35);backdrop-filter:blur(8px);text-shadow:none}
+.hero-proof .frames{display:flex}
+.hero-proof img{width:54px;height:38px;object-fit:cover;border-radius:3px;border:1px solid rgba(255,255,255,.5)}
+.hero-proof img+img{margin-left:-8px}
+.hero-proof b{display:block;font:600 13px Outfit,sans-serif;color:#fff}
+.hero-proof span{display:block;font-size:12px;color:#e9e4da}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.hint{display:flex;align-items:center;gap:6px;font-size:14px;color:#f6f1e8;margin-top:18px}
+.step{left:max(5vw,18px);bottom:clamp(90px,13vh,140px);max-width:390px;padding:20px 22px;border-radius:6px;background:rgba(255,252,245,.9);backdrop-filter:blur(10px);color:#22261f;box-shadow:0 14px 36px rgba(30,22,10,.18)}
+.step small{color:#5a6052;font-size:14px}.step h2{font-size:30px;margin:4px 0 8px}.step p{margin:0;color:#3d4337}
+.look{right:max(4vw,16px);bottom:clamp(84px,12vh,130px);width:min(380px,calc(100vw - 32px));background:#fffdf8;color:#22261f;border-radius:6px;padding:16px;box-shadow:0 20px 50px rgba(30,22,10,.28);display:grid;grid-template-columns:96px 1fr;gap:6px 14px;align-items:center}
+.look img{width:96px;height:96px;object-fit:cover;border-radius:4px;grid-row:1/4}
+.look small{color:#5a6052;font-size:13px}
+.look h2{font-size:24px}
+.look .pr{font:600 19px Outfit,sans-serif}.look .pr span{font:400 13px "Instrument Sans",sans-serif;color:#5a6052;margin-left:4px}
+.look .btn{grid-column:1/-1;margin-top:8px}
+.look .nx{grid-column:1/-1;text-align:center;font-size:13px;color:#5a6052}
+.chips{position:absolute;z-index:4;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:4px;background:rgba(255,252,245,.88);backdrop-filter:blur(8px)}
+.chips span{padding:8px 14px;border-radius:4px;font-size:14px;font-weight:600;color:#4a5044}
+.chips span.on{background:#22261f;color:#fff}
+.still-chap{background:#efe7d8;color:#22261f}
+.still-chap:first-child{padding-top:150px}
+.still-chap .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.still-chap figure{margin:0}.still-chap figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.still-chap figcaption{font-size:15px;color:#4a5044;margin-top:8px}
+.still-chap .look{position:static;opacity:1;visibility:visible;box-shadow:none;border:1px solid #e1dacb}
+/* 3D house walk */
+.walk{position:relative;background:linear-gradient(#efe7d8,#f7f3ea)}
+.walk .stick{display:grid;grid-template-rows:auto 1fr;padding-top:126px;perspective:1300px}
+.walk-h{padding:0 max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;color:#22261f}
+.walk-h h2{font-size:clamp(32px,4vw,52px)}.walk-h p{margin:8px 0 0;color:#4a5044;max-width:48ch}
+.walk-h .count{font:600 18px Outfit,sans-serif;color:#4a5044}
+.track{position:relative;display:flex;align-items:center;gap:40px;transform-style:preserve-3d;will-change:transform;padding:0 0 4vh}
+.room3d{flex:none;width:clamp(240px,26vw,360px);transform-style:preserve-3d;will-change:transform;border:0;padding:0;background:none;text-align:left;color:#22261f}
+.room3d .ph{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px rgba(40,30,15,.28)}
+.room3d .ph img{width:100%;height:100%;object-fit:cover}
+.room3d .sw{position:absolute;right:12px;bottom:12px;width:56px;height:56px;border-radius:4px;border:3px solid #fff;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.room3d .cap{display:flex;justify-content:space-between;gap:10px;margin-top:14px;align-items:baseline}
+.room3d h3{font-size:22px}.room3d .rm{font-size:14px;color:#596053}.room3d .pr{font-weight:600;white-space:nowrap}
+.native-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(5vw,16px) 24px}
+.native-track .room3d{scroll-snap-align:center}
+/* drag to hang */
+.hang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hang h2{font-size:clamp(32px,3.8vw,48px)}.hang p{color:var(--mute);margin:10px 0 20px}
+.stack{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#e9e2d4}
+.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rng{width:100%;margin:18px 0 6px;accent-color:#b5573a;height:44px}
+.marks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);gap:6px}
+.marks b{color:var(--ink)}
+.hang .mini{display:flex;align-items:center;gap:12px;margin-top:20px;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.hang .mini img{width:56px;height:56px;border-radius:4px;object-fit:cover}
+.hang .mini div{flex:1}.hang .mini b{display:block}.hang .mini span{color:var(--mute);font-size:14px}
+/* rooms + grid */
+.rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.room{position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);text-align:left}
+.room .art{aspect-ratio:4/5;overflow:hidden;background:#efe7d8;display:grid;place-items:center}
+.room .art>img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.room:hover .art>img{transform:scale(1.04)}
+.room .art .stk{width:70%;height:auto;object-fit:contain}
+.room .cap{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-weight:600}
+.room .cap span{color:var(--mute);font-weight:500;font-size:14px}
+.room[aria-pressed=true]{border-color:var(--sage);box-shadow:0 0 0 2px var(--sage)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--panel);font-weight:500}
+.fchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.collection-divider{grid-column:1/-1;margin:12px 0 0;font-size:clamp(28px,3vw,38px);letter-spacing:-.03em}
+.pc{display:flex;flex-direction:column;gap:12px}
+.pc-img{position:relative;border:0;padding:0;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:#efe7d8;display:grid;place-items:center}
+.pc-img>img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc-img:hover>img{transform:scale(1.04)}
+.pc-img .stk{width:76%;height:auto;object-fit:contain}
+.pc-img .sw{position:absolute;right:12px;bottom:12px;width:52px;height:52px;border-radius:4px;border:3px solid #fff;object-fit:cover}
+.pc-b{display:grid;gap:2px}
+.pc-b .kind{font-size:13px;color:var(--sage);font-weight:600}
+.pc-b h3{font-size:20px}.pc-b h3 button{border:0;background:none;padding:0;text-align:left;font:inherit}.pc-b h3 button:hover{text-decoration:underline}
+.pc-b .from{color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:20px}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:28px;margin-top:44px}
+.feats h3{font-size:18px;margin-bottom:4px}.feats p{margin:0;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* dialog + drawer */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(20,22,18,.5);display:grid;place-items:center;padding:16px}
+.modal{position:relative;width:min(980px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border-radius:6px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:4px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;z-index:2}
+.x svg{width:18px;height:18px}
+.pv{background:#efe7d8;padding:16px;display:grid;gap:10px;align-content:start}
+.pv .big{aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#e9e2d4;display:grid;place-items:center;position:relative}
+.pv .big>img{width:100%;height:100%;object-fit:cover}
+.pv .big .stk{width:46%;height:auto;object-fit:contain;position:absolute;left:50%;top:22%;transform:translateX(-50%)}
+.pv .big svg{position:absolute;left:12%;bottom:6%;width:76%;height:28%}
+.thumbs{display:flex;gap:8px}
+.thumbs button{width:64px;height:64px;padding:0;border-radius:4px;overflow:hidden;border:2px solid transparent;background:#e9e2d4}
+.thumbs button[aria-pressed=true]{border-color:#4b6650}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pv p{margin:0;font-size:14px;color:#4a5044}
+.pi{padding:28px 26px;display:grid;gap:14px;align-content:start}
+.pi h2{font-size:32px;padding-right:44px}
+.pi .price{font:600 26px Outfit,sans-serif}
+.pi p{margin:0;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:600;margin-bottom:8px}
+.size{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 12px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;cursor:pointer;min-height:52px}
+.size:has(input:checked){border-color:var(--sage);background:var(--sage-bg)}
+.size:has(input:focus-visible){outline:3px solid #4b6650;outline-offset:2px}
+.size input{accent-color:#4b6650;width:18px;height:18px;margin:0}
+.size b{font-weight:600}.size span{color:var(--mute);font-size:14px;grid-column:2}.size em{font-style:normal;font-weight:600;grid-row:1/3;grid-column:3;white-space:nowrap}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px}
+.qty button{width:44px;height:44px;border:0;background:none;border-radius:4px;display:grid;place-items:center}
+.qty button svg{width:16px;height:16px}
+.qty output{min-width:28px;text-align:center;font-weight:600}
+.specs{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.drawer{position:fixed;z-index:70;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--panel);box-shadow:-12px 0 40px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:24px}.dh .x{position:static}
+.dl{flex:1;overflow:auto;padding:8px 18px;margin:0;list-style:none}
+.li{display:grid;grid-template-columns:72px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.li .th{width:72px;height:72px;border-radius:4px;background:#efe7d8;overflow:hidden;display:grid;place-items:center}
+.li .th img{width:100%;height:100%;object-fit:cover}.li .th .stk{width:86%;height:auto;object-fit:contain}
+.li h3{font-size:17px}.li p{margin:2px 0 8px;color:var(--mute);font-size:14px}
+.li .lp{font-weight:600;white-space:nowrap;text-align:right}
+.rmv{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:14px;min-height:44px;padding:0}
+.df{padding:16px 18px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sub{display:flex;justify-content:space-between;font:600 20px Outfit,sans-serif}
+.df p{margin:0;font-size:14px;color:var(--mute)}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.toast{position:fixed;z-index:80;left:50%;bottom:24px;transform:translateX(-50%);background:#22261f;color:#fff;padding:12px 18px;border-radius:4px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.loadchip{position:fixed;z-index:45;left:16px;bottom:16px;padding:8px 14px;border-radius:4px;background:rgba(34,38,31,.86);color:#fff;font-size:13px;font-weight:600}
+.loadchip i{display:inline-block;width:60px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin-left:8px;vertical-align:middle;overflow:hidden}
+.loadchip i b{display:block;height:100%;background:#d98a6c}
+.boot{min-height:100vh;display:grid;place-content:center;text-align:center;background:#e9e2d4 url(f/a/001.jpg) center/cover;color:#22261f;padding:24px}
+.boot h1{font-size:clamp(36px,5vw,64px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sm{min-height:44px;padding:0 16px;font-size:15px}
+.tag{display:inline-block;padding:4px 8px;border-radius:4px;background:#22261f;color:#fff;font-size:12px;font-weight:600}
+.slider{position:relative}
+.sl-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.sl-track::-webkit-scrollbar{display:none}
+.sl-track>*{scroll-snap-align:start;flex:none}
+.sl-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.sqb{width:46px;height:46px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;border-radius:4px}
+.sqb svg{width:20px;height:20px}
+.offer{width:min(380px,84vw);background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.of-img{position:relative;aspect-ratio:16/10;background:#efe7d8}.of-img img{width:100%;height:100%;object-fit:cover}.of-img .tag{position:absolute;left:12px;top:12px}
+.of-b{padding:16px 18px 18px;display:grid;gap:8px;flex:1;align-content:start}.of-b h3{font-size:22px}.of-b p{margin:0;color:var(--mute)}.of-b .btn{justify-self:start;margin-top:4px}
+.trend{position:relative;width:min(560px,88vw);aspect-ratio:4/5;border-radius:6px;overflow:hidden;color:#fff}
+.trend>img{width:100%;height:100%;object-fit:cover}
+.tr-b{position:absolute;inset:auto 0 0 0;padding:60px 20px 20px;background:linear-gradient(0deg,rgba(18,20,16,.82),rgba(18,20,16,0));display:grid;gap:8px;justify-items:start}
+.tr-b h3{font-size:28px}.tr-b p{margin:0;color:#f1ede4;max-width:42ch}.tr-b .tag{background:#b5573a}
+.trends-band{background:var(--sage-bg)}
+/* new arrivals */
+.arrivals-band{background:#ebe3d5}
+.arrival-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.arrival-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.arrival{position:relative;min-height:360px;border-radius:6px;overflow:hidden;background:#2b2924;color:#fff}
+.arrival img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.arrival:hover img{transform:scale(1.035)}
+.arrival-info{position:absolute;inset:auto 0 0;padding:64px 16px 16px;background:linear-gradient(0deg,rgba(18,17,14,.88),rgba(18,17,14,0))}
+.arrival-info small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#e9c9b6}
+.arrival-info h3{margin-top:3px;font-size:22px}
+.arrival-info p{margin:5px 0 0;font-size:14px;color:#eee9df}
+.arrival:first-child{grid-column:span 2}
+.rolls-grid .arrival:first-child{grid-column:auto}
+.offers-page{padding-top:150px}
+.offers-page h1{font-size:clamp(38px,5vw,60px)}
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.offer-grid .offer{width:auto}
+.perks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:40px}
+.perks div{padding:18px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.perks h3{font-size:18px;margin-bottom:6px}.perks p{margin:0;color:var(--mute);font-size:15px}
+.price s{font:400 16px "Instrument Sans",sans-serif;color:var(--mute);margin-left:8px}
+.price .off{font:600 14px "Instrument Sans",sans-serif;color:#2f7a45;margin-left:8px}
+.dlv{font-size:14px;color:var(--mute)}
+.calc{border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:10px}
+.calc h3{font-size:17px}
+.calc .cr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.calc input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.calc output{font-size:15px}
+.file{position:relative;cursor:pointer}.file:focus-within{outline:3px solid #4b6650;outline-offset:2px}
+.mine{position:relative;width:100%;height:100%;background:#ddd center/cover}
+.mine i{position:absolute;inset:0;background-size:22% auto;mix-blend-mode:multiply;opacity:.85}
+.promo{display:flex;gap:8px}.promo input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.tot{display:grid;gap:4px;font-size:15px}.tot div{display:flex;justify-content:space-between}
+@media(max-width:1000px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.arrival-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rooms{grid-template-columns:repeat(3,minmax(0,1fr))}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}.top .cartb{margin-left:auto}}
+@media(max-width:800px){.modal{grid-template-columns:1fr}.pv .big{aspect-ratio:4/3}.hang{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .top .shopb{display:none}
+ .hero{top:118px;right:16px}.hero h1{font-size:40px}.hero p{font-size:16px;margin:10px 0 16px}
+ .hero-kicker{margin-bottom:8px}.hero-proof{margin-top:12px}.hero-proof img{width:46px;height:34px}
+ .stage::after{background:linear-gradient(180deg,rgba(20,22,18,.55),rgba(20,22,18,0) 55%)}
+ .step{left:12px;right:12px;bottom:70px;max-width:none;padding:16px}.step h2{font-size:24px}
+ .look{left:12px;right:12px;bottom:66px;width:auto;grid-template-columns:72px 1fr}.look img{width:72px;height:72px}.look h2{font-size:21px}
+ .chips{bottom:10px}.chips span{padding:6px 10px;font-size:12px}
+ .arrival-grid{grid-template-columns:1fr 1fr}.arrival{min-height:280px}.arrival:first-child{grid-column:span 2}
+ .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .still-chap .pair{grid-template-columns:1fr}
+ .marks span:nth-child(even){display:none}
+}
+@media(prefers-reduced-motion:reduce){.hero-cycle span{animation:none}}
+</style>
+</head>
+<body>
+<div id="root"><div class="boot"><h1>See what one wall can change.</h1><p>Loading Vaigai…</p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script>
+{
+const {useState,useEffect,useRef}=React;const h=React.createElement;
+
+/* =====================================================================
+   REPLACEABLE CONTENT
+   Wallpaper: `room` is the room photo, `swatch` a close-up of the pattern
+   (files under img/). Stickers: `art` is SVG markup, or set `img` to a
+   transparent PNG. `prices` lines up with the sizes of that kind.
+   All prices are samples.
+   ===================================================================== */
+const ROLL_SIZES=[{id:'R1',label:'1 roll',dims:'10 m × 53 cm'},{id:'R3',label:'3 rolls',dims:'3 × 10 m, about 16 m² of paper'},{id:'R6',label:'6 rolls',dims:'6 × 10 m, about 32 m² of paper'}];
+const STICKER_SIZES=[{id:'S',label:'Small',dims:'90 × 60 cm',w:.9},{id:'M',label:'Medium',dims:'135 × 90 cm',w:1.35},{id:'L',label:'Large',dims:'180 × 120 cm',w:1.8}];
+const ROOMS=[{id:'living',name:'Living room',img:'img/room-leaf.jpg'},{id:'bedroom',name:'Bedroom',img:'img/room-heron.jpg'},{id:'hallway',name:'Hallway',img:'img/room-willow.jpg'},{id:'entryway',name:'Entryway',img:'img/room-check.jpg'},{id:'kids',name:"Kids' room",sticker:'moon'}];
+const roll=p=>[p,Math.round(p*3*.95/10)*10,Math.round(p*6*.9/10)*10];
+
+const W3=s=>`<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 300 200">${s}</svg>`;
+const leaf=(l,w)=>`M0 0Q${l*.5} ${-w} ${l} 0Q${l*.5} ${w} 0 0Z`;const f1=n=>n.toFixed(1);
+function botanical(c1='#7f9a7a',c2='#a8bb9d'){let s='';[[-62,1],[-34,1.08],[-6,1.18],[22,1.08],[50,.98]].forEach(([a,k])=>{const L=150*k,r=a*Math.PI/180,ex=150+Math.sin(r)*L,ey=198-Math.cos(r)*L,cx=150+Math.sin(r)*L*.45+(a>0?-14:14),cy=198-Math.cos(r)*L*.55;
+ s+=`<path d="M150 198Q${f1(cx)} ${f1(cy)} ${f1(ex)} ${f1(ey)}" stroke="${c1}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ for(let j=1;j<=6;j++){const t=j/7,x=(1-t)**2*150+2*(1-t)*t*cx+t*t*ex,y=(1-t)**2*198+2*(1-t)*t*cy+t*t*ey,tx=2*(1-t)*(cx-150)+2*t*(ex-cx),ty=2*(1-t)*(cy-198)+2*t*(ey-cy),an=Math.atan2(ty,tx)*180/Math.PI,ln=(27-j*1.7)*k;
+  s+=`<path d="${leaf(ln,ln*.36)}" fill="${j%3?c1:c2}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(an+(j%2?50:-50))})"/>`}});return W3(s)}
+function archArt(){const a=(x,w,hh,f)=>`<path d="M${x} 200V${200-hh+w/2}A${w/2} ${w/2} 0 0 1 ${x+w} ${200-hh+w/2}V200Z" fill="${f}"/>`;
+ return W3(`<circle cx="214" cy="58" r="24" fill="#d9a066"/>`+a(70,116,182,'#b5573a')+a(88,80,146,'#e9d8c4')+a(103,50,110,'#7f9a7a')+a(176,88,124,'#9caf88')+a(193,54,88,'#e9d8c4'))}
+function moon(){const st=(x,y,k,c)=>`<path d="M0 -8L2 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="${c}" transform="translate(${x} ${y}) scale(${k})"/>`;
+ return W3(`<path d="M164.2 46.9A55 55 0 1 0 164.2 153.1A60 60 0 0 1 164.2 46.9Z" fill="#d9a066"/>`+[[60,50,1.4,'#7f9a7a'],[90,140,1,'#b5573a'],[230,60,1.6,'#7f9a7a'],[250,150,1.1,'#d9a066'],[200,110,.8,'#b5573a'],[40,120,.9,'#d9a066'],[120,30,.8,'#b5573a'],[270,100,.7,'#7f9a7a']].map(a=>st(...a)).join(''))}
+
+const PRODUCTS=[
+ {id:'vine',kind:'wallpaper',name:'Garden Vine',blurb:'Soft watercolour vines in sage on warm ivory. Calm enough for a whole living-room wall.',room:'img/room-vine.jpg',swatch:'img/sw-vine.jpg',rooms:['living'],prices:roll(2400)},
+ {id:'arches',kind:'wallpaper',name:'Terracotta Arches',blurb:'Big terracotta and blush arches that turn a bed wall into the room’s centrepiece.',room:'img/room-arches.jpg',swatch:'img/sw-arches.jpg',rooms:['bedroom','kids'],prices:roll(2600)},
+ {id:'leaf',kind:'wallpaper',name:'Sage Leaf Trail',blurb:'Small trailing leaves in a quiet repeat, easy behind a sofa or a desk.',room:'img/room-leaf.jpg',swatch:'img/sw-leaf.jpg',rooms:['living','bedroom'],prices:roll(2200)},
+ {id:'willow',kind:'wallpaper',name:'Willow Branch',blurb:'Large willow branches drifting across the wall, made for hallways and window walls.',room:'img/room-willow.jpg',swatch:'img/sw-willow.jpg',rooms:['hallway','living'],prices:roll(2900)},
+ {id:'check',kind:'wallpaper',name:'Sage Linen Check',blurb:'A hand-painted check in olive, sage and oat with a linen texture.',room:'img/room-check.jpg',swatch:'img/sw-check.jpg',rooms:['entryway','kids'],prices:roll(2300)},
+ {id:'heron',kind:'wallpaper',name:'Heron Toile',blurb:'Herons and reeds drawn in indigo, a classic toile for bedrooms.',room:'img/room-heron.jpg',swatch:'img/sw-heron.jpg',rooms:['bedroom','hallway'],prices:roll(2800)},
+ {id:'botanical',kind:'sticker',name:'Botanical Leaves',blurb:'Five sage stems that fan out above a sofa or headboard.',art:botanical(),rooms:['living','bedroom'],prices:[699,1099,1599]},
+ {id:'archstk',kind:'sticker',name:'Arch Trio',blurb:'Layered terracotta and sage arches under a low sun.',art:archArt(),rooms:['kids','living'],prices:[649,999,1449]},
+ {id:'moon',kind:'sticker',name:'Moon and Sparkles',blurb:'A crescent moon with scattered stars for a calm bedtime wall.',art:moon(),rooms:['kids','bedroom'],prices:[549,849,1249]},
+];
+const OFFERS=[
+ {title:'10% off your first order',text:'Use the code at checkout on any wallpaper or wall sticker.',code:'BLOOM10',tag:'New customers',img:'img/room-vine.jpg'},
+ {title:'Buy 3 rolls, save 5%. Buy 6, save 10%',text:'The saving is already in the 3-roll and 6-roll prices on every wallpaper.',tag:'Wallpaper',img:'img/room-arches.jpg',shop:'wallpaper'},
+ {title:'A4 samples for ₹99',text:'Hold the real paper against your wall first. Order one from any wallpaper page.',tag:'Try first',img:'img/sw-heron.jpg',shop:'wallpaper'},
+ {title:'See it on your wall',text:'Upload a photo of your wall on any wallpaper page and preview the pattern on it.',tag:'Free',img:'img/st-4.jpg',shop:'wallpaper'},
+ {title:'Free shipping above ₹1,999',text:'Cash on delivery and 7-day returns on unused rolls and stickers.',tag:'All orders',img:'img/room-check.jpg',shop:'all'},
+ {title:'Stickers from ₹549',text:'Three sizes of peel-and-stick wall stickers for kids’ rooms, sofas and beds.',tag:'Wall stickers',img:'img/room-leaf.jpg',shop:'sticker'},
+];
+const TRENDS=[
+ {name:'Soft, large botanicals',text:'Big branches and leaves with plenty of wall showing through, so the room still feels calm.',img:'img/room-willow.jpg',shop:'willow'},
+ {name:'Heritage prints, made new',text:'Toile and classic scenes in a single colour feel fresh in a modern bedroom.',img:'img/room-heron.jpg',shop:'heron'},
+ {name:'Hand-made texture',text:'Painted checks and a linen weave bring craft to the wall instead of a flat print.',img:'img/room-check.jpg',shop:'check'},
+ {name:'Earthy geometry',text:'Terracotta and blush arches warm a room and double as headboard art.',img:'img/room-arches.jpg',shop:'arches'},
+ {name:'Whole-wall pattern',text:'Papering the full wall, corner to corner, instead of one small accent panel.',img:'img/room-vine.jpg',shop:'vine'},
+ {name:'Quiet small prints',text:'Fine trailing leaves that read as texture from across the room.',img:'img/room-leaf.jpg',shop:'leaf'},
+];
+const NEW_ARRIVALS=[
+ {name:'Natural Cane Roll',type:'rolls',label:'Wallpaper roll',text:'A warm woven finish with fine dark detailing.',img:'img/new-natural-roll.jpg',alt:'Rolled natural woven wall covering'},
+ {name:'Classic Oak Panels',type:'panels',label:'Wall panels',text:'Warm vertical oak for a relaxed living room.',img:'img/new-oak-panel-room.jpg',alt:'Living room with vertical oak wall panels'},
+ {name:'Walnut Acoustic Slats',type:'corporate',label:'Corporate spaces',text:'Deep walnut slats with a tailored architectural rhythm.',img:'img/new-walnut-slat-room.jpg',alt:'Modern lounge with dark walnut acoustic slat wall'},
+ {name:'Nordic Oak Slats',type:'panels',label:'Wall panels',text:'Light oak slats for bright, calm interiors.',img:'img/new-light-oak-slat-room.jpg',alt:'Bright living room with light oak slat wall'},
+ {name:'Heritage Timber',type:'panels',label:'Wall panels',text:'Natural plank character in a warm honey tone.',img:'img/new-warm-oak-room.jpg',alt:'Living room with warm vertical timber wall'},
+ {name:'Teak Linear Panel',type:'corporate',label:'Corporate spaces',text:'A refined slatted finish for reception and meeting spaces.',img:'img/new-teak-slat-room.jpg',alt:'Contemporary interior with teak slat wall and cabinet'},
+ {name:'Botanical Lounge',type:'corporate',label:'Corporate spaces',text:'Textured botanical paper for cafés, lounges and offices.',img:'img/new-corporate-lounge.jpg',alt:'Hospitality lounge with botanical wall covering'},
+ {name:'Ivory Linen',type:'rolls',label:'Wallpaper roll',text:'A quiet linear texture in soft warm ivory.',img:'img/new-linen-roll.jpg',alt:'Ivory textured wallpaper roll'},
+ {name:'Mineral Concrete',type:'rolls',label:'Wallpaper roll',text:'Layered stone and concrete shades for modern spaces.',img:'img/new-concrete-rolls.jpg',alt:'Selection of grey concrete-effect wallpaper rolls'},
+ {name:'Woven Neutrals',type:'rolls',label:'Wallpaper roll',text:'Soft textile texture in grey, sage and wheat.',img:'img/new-woven-rolls.jpg',alt:'Three woven-texture wallpaper rolls'},
+];
+const COLLECTION_IMAGES=[
+ {name:'Concrete Effect Rolls',type:'Wallpaper roll',text:'Layered grey tones with a softly weathered finish.',img:'img/roll-concrete-texture.jpg',alt:'Grey concrete-effect wallpaper rolls',rooms:['living','bedroom','hallway','entryway']},
+ {name:'Ivory Ribbed Wallpaper',type:'Wallpaper roll',text:'Fine linear texture in a warm ivory shade.',img:'img/roll-ivory-texture.jpg',alt:'Close-up of an ivory textured wallpaper roll',rooms:['living','bedroom','hallway','entryway']},
+ {name:'Textured Lounge Wallpaper',type:'Textured wallcovering',text:'A richly textured feature wall for hospitality spaces.',img:'img/room-textured-lounge.jpg',alt:'Textured wallpaper in a warm lounge with a counter',rooms:['living','hallway']},
+ {name:'Oak Slat Console Wall',type:'Wall panels',text:'Vertical oak slats bring warmth to a modern interior.',img:'img/room-oak-slat-console.jpg',alt:'Oak slat feature wall behind a console',rooms:['living','hallway','entryway']},
+ {name:'Warm Oak Living Room',type:'Wall panels',text:'Natural wood panels paired with soft, neutral furnishings.',img:'img/room-oak-panel-sofa.jpg',alt:'Warm oak panel wall behind a living room sofa',rooms:['living']},
+ {name:'Light Oak Slats',type:'Wall panels',text:'Light-toned slats keep the room feeling open and calm.',img:'img/room-light-oak-slat.jpg',alt:'Bright living room with a light oak slat wall',rooms:['living','bedroom']},
+ {name:'Walnut Acoustic Slats',type:'Wall panels',text:'Deep walnut tones create a refined lounge feature wall.',img:'img/room-walnut-slat-lounge.jpg',alt:'Dark walnut slat wall behind a lounge sofa',rooms:['living','hallway']},
+ {name:'Natural Timber Panels',type:'Wall panels',text:'A relaxed timber finish for a cosy living room.',img:'img/room-warm-oak-panel.jpg',alt:'Natural timber panel wall in a warm living room',rooms:['living','bedroom']},
+];
+const ROLL_ADDITIONS=[
+ {name:'Concrete Texture',label:'Wallpaper roll',text:'Cool grey tones with a softly weathered surface.',img:'img/roll-concrete-texture.jpg',alt:'Grey concrete-effect wallpaper rolls'},
+ {name:'Ivory Ribbed Texture',label:'Wallpaper roll',text:'A quiet linear texture in soft warm ivory.',img:'img/roll-ivory-texture.jpg',alt:'Close-up of an ivory textured wallpaper roll'},
+ {name:'Natural Woven Texture',label:'Wallpaper roll',text:'A warm woven finish with a natural tactile look.',img:'img/roll-natural-woven.jpg',alt:'Rolled natural woven wallpaper'},
+];
+const NEWS=['Free shipping above ₹1,999','Cash on delivery and 7-day returns','10% off your first order with BLOOM10','A4 wallpaper samples for ₹99'];
+const SAMPLE={id:'SAMPLE',label:'A4 sample',dims:'21 × 29.7 cm',price:99};
+const mrpOf=n=>Math.round(n*1.12/10)*10;
+const WALK=[['hallway','willow'],['entryway','check'],['bedroom','heron'],['living','leaf'],['living','vine'],['bedroom','arches']];
+const STEPS_HANG=['Bare wall','First strip','A third','Most of it','Full wall','Furnished'];
+/* ===================================================================== */
+
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+const roomName=id=>ROOMS.find(r=>r.id===id).name;
+const sizesOf=p=>p.kind==='wallpaper'?ROLL_SIZES:STICKER_SIZES;
+const svgURI=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+const stickerSrc=p=>p.img||svgURI(p.art);
+const fmt=n=>'₹'+n.toLocaleString('en-IN');
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const ease=t=>t*t*(3-2*t);
+const fade=(p,a,b,c,d)=>p<a||p>d?0:p<b?(p-a)/(b-a):p<=c?1:(d-p)/(d-c);
+const REDUCE=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- one animation loop for the whole page ---------- */
+const ticks=new Set();let lastT=performance.now();
+(function loop(t){const dt=Math.min(.05,(t-lastT)/1000);lastT=t;ticks.forEach(f=>{try{f(dt)}catch(e){}});requestAnimationFrame(loop)})(lastT);
+function useTick(fn,deps){useEffect(()=>{ticks.add(fn);return()=>ticks.delete(fn)},deps)}
+
+/* ---------- frame sequences from the two films ---------- */
+class Frames{
+ constructor(base,n){this.base=base;this.n=n;this.img=new Array(n);this.done=0;this.subs=new Set();this.started=false}
+ src(i){return `${this.base}/${String(i+1).padStart(3,'0')}.jpg`}
+ start(){if(this.started)return this.ready;this.started=true;const order=[],seen=new Set(),push=i=>{if(i>=0&&i<this.n&&!seen.has(i)){seen.add(i);order.push(i)}};push(0);push(this.n-1);[16,8,4,2,1].forEach(s=>{for(let i=0;i<this.n;i+=s)push(i)});
+  let k=0;return this.ready=new Promise(res=>{const next=()=>{if(k>=order.length)return;const i=order[k++],im=new Image();im.decoding='async';
+   im.onload=im.onerror=()=>{if(im.naturalWidth)this.img[i]=im;this.done++;this.subs.forEach(f=>f());if(this.done>=this.n)res();next()};im.src=this.src(i)};for(let c=0;c<6;c++)next()})}
+ near(i){if(this.img[i])return this.img[i];for(let d=1;d<this.n;d++){if(this.img[i-d])return this.img[i-d];if(this.img[i+d])return this.img[i+d]}return null}
+}
+const FILMS={a:new Frames('f/a',120),b:new Frames('f/b',95)};
+if(!REDUCE){FILMS.a.start().then(()=>FILMS.b.start())}
+
+function drawCover(cv,img){const g=cv.getContext('2d'),W=cv.width,H=cv.height,iw=img.naturalWidth,ih=img.naturalHeight,s=Math.max(W/iw,H/ih),w=iw*s,hh=ih*s;g.drawImage(img,(W-w)/2,(H-hh)/2,w,hh)}
+
+/* ---------- icons ---------- */
+const sv=(d,w=1.8)=>h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:w,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},d);
+const Icon={bag:sv([h('path',{key:1,d:'M5 8h14l-1 12H6L5 8z'}),h('path',{key:2,d:'M9 8V6a3 3 0 0 1 6 0v2'})]),x:sv(h('path',{d:'M6 6l12 12M18 6L6 18'}),2),minus:sv(h('path',{d:'M5 12h14'}),2),plus:sv(h('path',{d:'M12 5v14M5 12h14'}),2),
+ down:h('svg',{viewBox:'0 0 24 24',width:16,height:16,fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round','aria-hidden':true},h('path',{d:'M12 5v14M6 13l6 6 6-6'})),
+ left:sv(h('path',{d:'M15 6l-6 6 6 6'}),2),right:sv(h('path',{d:'M9 6l6 6-6 6'}),2),
+ logo:h('svg',{viewBox:'0 0 32 32','aria-hidden':true},h('rect',{width:32,height:32,rx:9,fill:'#4b6650'}),h('path',{d:'M16 26V12',stroke:'#f7f3ea',strokeWidth:2,strokeLinecap:'round'}),h('path',{d:'M16 16c-5 0-8-3-8-8 5 0 8 3 8 8zM16 19c4 0 7-3 7-7-4 0-7 3-7 7z',fill:'#d98a6c'}))};
+const SOFA=h('svg',{viewBox:'0 0 220 96',preserveAspectRatio:'none','aria-hidden':true},h('rect',{x:0,y:10,width:220,height:52,rx:10,fill:'#d6cdbb'}),h('rect',{x:16,y:52,width:188,height:24,rx:7,fill:'#e0d8c8'}),h('rect',{x:4,y:66,width:212,height:20,rx:5,fill:'#cdc3b0'}),h('rect',{x:0,y:34,width:20,height:56,rx:8,fill:'#d6cdbb'}),h('rect',{x:200,y:34,width:20,height:56,rx:8,fill:'#d6cdbb'}),h('rect',{x:30,y:28,width:40,height:36,rx:9,fill:'#c97455'}),h('rect',{x:150,y:30,width:40,height:34,rx:9,fill:'#a3b799'}));
+const Pic=({p,cls})=>p.kind==='wallpaper'?h('img',{src:p.room,alt:'',loading:'lazy'}):h('img',{src:stickerSrc(p),alt:'',className:'stk'});
+function Qty({value,set,label}){return h('div',{className:'qty',role:'group','aria-label':label},
+ h('button',{type:'button','aria-label':'Decrease quantity',onClick:()=>set(Math.max(1,value-1)),disabled:value<=1},Icon.minus),
+ h('output',{'aria-live':'polite'},value),h('button',{type:'button','aria-label':'Increase quantity',onClick:()=>set(Math.min(20,value+1))},Icon.plus))}
+
+/* ---------- film chapter (scroll scrubs the frames, stage tilts in and out in 3D) ---------- */
+function LookCard({p,onLook,next}){const unit=p.kind==='wallpaper'?'a roll':'';return h(React.Fragment,null,
+ h('img',{src:p.swatch||stickerSrc(p),alt:''}),h('small',null,'In this room'),h('h2',null,p.name),h('div',{className:'pr'},fmt(p.prices[0]),h('span',null,unit?unit+', sample price':'sample price')),
+ h('button',{type:'button',className:'btn pri',onClick:()=>onLook(p.id)},'Shop This Look'),next&&h('span',{className:'nx'},next))}
+function Chapter({film,id,label,height,steps,product,onLook,next,chips,lookWin}){
+ const sec=useRef(),stage=useRef(),cv=useRef(),els=useRef([]),chipEls=useRef([]),st=useRef({cur:0,drawn:-1,dirty:true,step:-1});
+ useEffect(()=>{const c=cv.current,ro=new ResizeObserver(()=>{const d=Math.min(window.devicePixelRatio||1,1.75);c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);st.current.dirty=true});ro.observe(c);
+  const f=()=>{st.current.dirty=true};film.subs.add(f);return()=>{ro.disconnect();film.subs.delete(f)}},[]);
+ useTick(dt=>{const s=st.current,r=sec.current.getBoundingClientRect(),vh=window.innerHeight;if(!film.started&&r.top<vh*2)film.start();if(r.bottom<-40||r.top>vh+40)return;
+  const span=r.height-vh,target=span>0?clamp(-r.top/span):0;s.cur+=(target-s.cur)*Math.min(1,dt*10);if(Math.abs(target-s.cur)<1e-4)s.cur=target;const p=s.cur;
+  const en=ease(clamp(1-r.top/vh)),ex=ease(seg(p,.93,1));
+  stage.current.style.transform=`scale(${(.88+.12*en)*(1-.07*ex)}) rotateX(${(1-en)*-9+ex*7}deg)`;stage.current.style.borderRadius=Math.max(1-en,ex)*8+'px';
+  const i=Math.round(p*(film.n-1));if(i!==s.drawn||s.dirty){const im=film.near(i);if(im){drawCover(cv.current,im);s.drawn=film.img[i]?i:-1;s.dirty=false}}
+  steps.concat([{win:lookWin}]).forEach((x,k)=>{const el=els.current[k];if(!el)return;const o=fade(p,...x.win);el.style.opacity=o;el.style.transform=`translateY(${(1-o)*16}px)`;el.style.visibility=o<.02?'hidden':'visible';el.style.pointerEvents=o>.6?'auto':'none'});
+  const sIdx=chips.findIndex((c,k)=>p<(chips[k+1]?chips[k+1][1]:2));if(sIdx!==s.step){s.step=sIdx;chipEls.current.forEach((el,k)=>el&&el.classList.toggle('on',k===sIdx))}
+ },[]);
+ return h('section',{className:'chap',id,ref:sec,style:{height},'aria-label':label},h('div',{className:'stick'},h('div',{className:'stage',ref:stage},
+  h('canvas',{ref:cv,role:'img','aria-label':label}),
+  steps.map((x,k)=>h('div',{key:k,className:'ov '+x.cls,ref:el=>els.current[k]=el},x.node)),
+  h('div',{className:'ov look',ref:el=>els.current[steps.length]=el},h(LookCard,{p:product,onLook,next})),
+  h('div',{className:'chips','aria-hidden':true},chips.map((c,k)=>h('span',{key:k,ref:el=>chipEls.current[k]=el},c[0]))))))}
+function StillChapter({film,label,title,text,product,onLook,first,beforeCap,afterCap}){return h('section',{className:'band still-chap','aria-label':label},h('div',{className:'wrap'},
+ first?h('h1',{style:{fontSize:'clamp(38px,5vw,64px)'}},title):h('h2',{style:{fontSize:'clamp(30px,4vw,48px)'}},title),h('p',{style:{fontSize:18,maxWidth:'52ch'}},text),
+ h('div',{className:'pair'},h('figure',null,h('img',{src:film.src(0),alt:beforeCap}),h('figcaption',null,beforeCap)),h('figure',null,h('img',{src:film.src(film.n-1),alt:afterCap}),h('figcaption',null,afterCap))),
+ h('div',{className:'look',style:{maxWidth:420}},h(LookCard,{p:product,onLook}))))}
+
+/* ---------- 3D walk through the house ---------- */
+function Walk({open}){
+ const sec=useRef(),track=useRef(),cards=useRef([]),cnt=useRef(),st=useRef({cur:0,last:-1});
+ const items=WALK.map(([r,id])=>({room:roomName(r),p:byId(id)}));
+ const card=(it,k)=>h('button',{key:k,type:'button',className:'room3d',ref:el=>cards.current[k]=el,onClick:()=>open(it.p.id),'aria-label':`${it.p.name} in the ${it.room.toLowerCase()}, view product`},
+  h('div',{className:'ph'},h('img',{src:it.p.room,alt:'',loading:'lazy'}),h('img',{className:'sw',src:it.p.swatch,alt:''})),
+  h('div',{className:'cap'},h('div',null,h('h3',null,it.p.name),h('span',{className:'rm'},it.room)),h('span',{className:'pr'},fmt(it.p.prices[0]))));
+ useTick(dt=>{if(REDUCE||!sec.current)return;const s=st.current,r=sec.current.getBoundingClientRect(),vh=window.innerHeight,vw=window.innerWidth;if(r.bottom<-40||r.top>vh+40)return;
+  const span=r.height-vh,target=span>0?clamp(-r.top/span):0;s.cur+=(target-s.cur)*Math.min(1,dt*10);if(Math.abs(s.cur-s.last)<1e-5&&s.w===vw)return;s.last=s.cur;s.w=vw;
+  const cs=cards.current.filter(Boolean);if(!cs.length)return;const cw=cs[0].offsetWidth,gap=40,total=(cs.length-1)*(cw+gap);
+  const x=vw/2-cw/2-s.cur*total;track.current.style.transform=`translateX(${x}px)`;
+  let best=0,bd=1e9;cs.forEach((el,k)=>{const cx=x+k*(cw+gap)+cw/2,d=(cx-vw/2)/(cw+gap),a=Math.abs(d);if(a<bd){bd=a;best=k}
+   el.style.transform=`translateZ(${-Math.min(a,3)*160}px) rotateY(${clamp(-d*30,-55,55)}deg) scale(${1-Math.min(a,3)*.04})`;el.style.opacity=1-Math.min(a,3)*.18;el.style.zIndex=10-Math.round(a)});
+  if(cnt.current)cnt.current.textContent=`${best+1} of ${cs.length}`},[]);
+ const head=h('div',{className:'walk-h'},h('div',null,h('h2',null,'Walk through the house'),h('p',null,'Six rooms, six papers. Keep scrolling to move room to room, or tap one to shop it.')),!REDUCE&&h('span',{className:'count',ref:cnt,'aria-hidden':true},'1 of 6'));
+ if(REDUCE)return h('section',{className:'walk band',id:'house',style:{paddingInline:0}},head,h('div',{className:'native-track',style:{marginTop:24}},items.map(card)));
+ return h('section',{className:'walk',id:'house',ref:sec,style:{height:window.innerWidth<700?'300vh':'360vh'},'aria-label':'Walk through the house'},h('div',{className:'stick'},head,h('div',{className:'track',ref:track},items.map(card))))}
+
+/* ---------- drag to hang ---------- */
+function Hang({open}){const [v,setV]=useState(60),p=byId('leaf'),x=v/100*5,i=Math.floor(Math.min(x,4.999)),f=x-i;
+ return h('section',{className:'band',id:'hang','aria-labelledby':'hang-h'},h('div',{className:'wrap hang'},
+  h('div',null,h('h2',{id:'hang-h'},'Drag to hang it'),h('p',null,'See Sage Leaf Trail go up strip by strip, from a bare wall to a furnished room.'),
+   h('label',{htmlFor:'hang-r',style:{fontWeight:600}},'Progress: ',STEPS_HANG[Math.round(x)]),
+   h('input',{id:'hang-r',className:'rng',type:'range',min:0,max:100,value:v,onChange:e=>setV(+e.target.value),'aria-valuetext':STEPS_HANG[Math.round(x)]}),
+   h('div',{className:'marks','aria-hidden':true},STEPS_HANG.map((s,k)=>h('span',{key:k},Math.round(x)===k?h('b',null,s):s))),
+   h('div',{className:'mini'},h('img',{src:p.swatch,alt:''}),h('div',null,h('b',null,p.name),h('span',null,fmt(p.prices[0])+' a roll')),h('button',{type:'button',className:'btn ghost',onClick:()=>open(p.id)},'View'))),
+  h('div',{className:'stack',role:'img','aria-label':`Living room wall, ${STEPS_HANG[Math.round(x)].toLowerCase()}`},STEPS_HANG.map((s,k)=>h('img',{key:k,src:`img/st-${k}.jpg`,alt:'',loading:k?'lazy':'eager',style:{opacity:k<=i?1:k===i+1?f:0}})))))}
+
+/* ---------- rooms, collection, product, cart ---------- */
+function Rooms({room,setRoom}){return h('section',{className:'band',id:'rooms','aria-labelledby':'rooms-h'},h('div',{className:'wrap'},
+ h('div',{className:'sec-h'},h('div',null,h('h2',{id:'rooms-h'},'Shop by room'),h('p',null,'Pick a room to filter the collection below.'))),
+ h('div',{className:'rooms'},ROOMS.filter(r=>r.id!=='kids').map(r=>{const n=PRODUCTS.filter(p=>p.rooms.includes(r.id)).length;
+  return h('button',{key:r.id,type:'button',className:'room','aria-pressed':room===r.id,onClick:()=>{setRoom(room===r.id?'all':r.id);document.getElementById('shop').scrollIntoView({behavior:REDUCE?'auto':'smooth'})}},
+   h('div',{className:'art'},r.img?h('img',{src:r.img,alt:'',loading:'lazy'}):h('img',{className:'stk',src:stickerSrc(byId(r.sticker)),alt:''})),
+   h('div',{className:'cap'},r.name,h('span',null,n+' designs')))}))))}
+function Shop({room,setRoom,open}){
+ const list=PRODUCTS.filter(p=>p.kind==='wallpaper'&&(room==='all'||p.rooms.includes(room)));
+ const images=COLLECTION_IMAGES.filter(x=>room==='all'||x.rooms.includes(room));
+ return h('section',{className:'band',id:'shop','aria-labelledby':'shop-h',style:{paddingTop:0}},h('div',{className:'wrap'},
+  h('div',{className:'sec-h'},h('div',null,h('h2',{id:'shop-h'},'The collection'),h('p',null,room==='all'?'Wallpaper rolls, textured wallcoverings and panels for every room.':`Showing designs for the ${roomName(room).toLowerCase()}.`)),
+   room!=='all'&&h('div',{className:'filters'},h('button',{type:'button',className:'fchip',onClick:()=>setRoom('all')},'Clear room'))),
+  list.length||images.length?h('div',{className:'grid'},
+   list.map(p=>h('article',{key:p.id,className:'pc'},
+    h('button',{type:'button',className:'pc-img',onClick:()=>open(p.id),'aria-label':'View '+p.name},h(Pic,{p}),p.swatch&&h('img',{className:'sw',src:p.swatch,alt:'',loading:'lazy'})),
+    h('div',{className:'pc-b'},h('span',{className:'kind'},'Wallpaper'),h('h3',null,h('button',{type:'button',onClick:()=>open(p.id)},p.name)),h('span',{className:'from'},fmt(p.prices[0])+' a roll')))),
+   images.length>0&&h('h2',{key:'elite-papers',className:'collection-divider'},'Elite Papers'),
+   images.map(x=>h('article',{key:x.name,className:'pc'},
+    h('div',{className:'pc-img'},h('img',{src:x.img,alt:x.alt,loading:'lazy'})),
+    h('div',{className:'pc-b'},h('span',{className:'kind'},x.type),h('h3',null,x.name),h('span',{className:'from'},x.text))))):h('p',{className:'empty'},'No designs match these filters yet.'),
+  h('p',{className:'note'},'Vaigai · Prices are samples for this preview.'),
+  ))}
+function Slider({label,items,render}){const tr=useRef();
+ const go=d=>{const el=tr.current,c=el.firstElementChild,w=c?c.offsetWidth+16:el.clientWidth;el.scrollBy({left:d*w,behavior:REDUCE?'auto':'smooth'})};
+ return h('div',{className:'slider'},h('div',{className:'sl-track',ref:tr,tabIndex:0,role:'region','aria-label':label+'. Use the left and right arrow keys to move.',onKeyDown:e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}}},items.map(render)),
+  h('div',{className:'sl-nav'},h('button',{type:'button',className:'sqb','aria-label':'Previous',onClick:()=>go(-1)},Icon.left),h('button',{type:'button',className:'sqb','aria-label':'Next',onClick:()=>go(1)},Icon.right)))}
+const OfferCard=({o,copy,shop})=>h('article',{className:'offer'},h('div',{className:'of-img'},h('img',{src:o.img,alt:'',loading:'lazy'}),h('span',{className:'tag'},o.tag)),
+ h('div',{className:'of-b'},h('h3',null,o.title),h('p',null,o.text),o.code?h('button',{type:'button',className:'btn ghost sm',onClick:()=>copy(o.code)},'Copy code ',h('b',null,o.code)):h('button',{type:'button',className:'btn ghost sm',onClick:()=>shop(o.shop)},'Shop now')));
+const TrendCard=({t,open})=>h('article',{className:'trend'},h('img',{src:t.img,alt:'',loading:'lazy'}),h('div',{className:'tr-b'},h('span',{className:'tag'},'Trending'),h('h3',null,t.name),h('p',null,t.text),h('button',{type:'button',className:'btn lite sm',onClick:()=>open(t.shop)},'Shop '+byId(t.shop).name)));
+function OffersBand({copy,shop,toOffers}){return h('section',{className:'band',id:'offers-band','aria-labelledby':'of-h'},h('div',{className:'wrap'},
+ h('div',{className:'sec-h'},h('div',null,h('h2',{id:'of-h'},'Offers this week'),h('p',null,'Ways to save and to try a pattern before you commit.')),h('button',{type:'button',className:'btn ghost sm',onClick:toOffers},'All offers and trends')),
+ h(Slider,{label:'Offers',items:OFFERS,render:(o,k)=>h(OfferCard,{key:k,o,copy,shop})}),h('p',{className:'note'},'Sample offers for this preview.')))}
+function TrendsBand({open,id}){return h('section',{className:'band trends-band',id,'aria-labelledby':id+'-h'},h('div',{className:'wrap'},
+ h('div',{className:'sec-h'},h('div',null,h('h2',{id:id+'-h'},'What’s trending on walls'),h('p',null,'The looks designers are reaching for, and the paper that gets you there.'))),
+ h(Slider,{label:'Wallpaper trends',items:TRENDS,render:(t,k)=>h(TrendCard,{key:k,t,open})})))}
+function NewArrivals(){const [filter,setFilter]=useState('all'),items=NEW_ARRIVALS.filter(x=>filter==='all'||x.type===filter);
+ const tab=(id,label)=>h('button',{key:id,type:'button',className:'fchip','aria-pressed':filter===id,onClick:()=>setFilter(id)},label);
+ return h('section',{className:'band arrivals-band',id:'new-arrivals','aria-labelledby':'new-arrivals-h'},h('div',{className:'wrap'},
+  h('div',{className:'sec-h'},h('div',null,h('span',{className:'tag'},'Just landed'),h('h2',{id:'new-arrivals-h',style:{marginTop:10}},'New arrivals'),h('p',null,'Fresh wall panels and tactile rolls for homes, hospitality and corporate interiors.'))),
+  h('div',{className:'arrival-filters',role:'group','aria-label':'Filter new arrivals'},tab('all','All new arrivals'),tab('rolls','Wallpaper rolls'),tab('panels','Wall panels'),tab('corporate','Corporate spaces')),
+  h('div',{className:'arrival-grid'},items.map((x,k)=>h('article',{className:'arrival',key:x.name},h('img',{src:x.img,alt:x.alt,loading:k<4?'eager':'lazy'}),h('div',{className:'arrival-info'},h('small',null,x.label),h('h3',null,x.name),h('p',null,x.text)))))))}
+function RollsBand(){const items=NEW_ARRIVALS.filter(x=>x.type==='rolls').concat(ROLL_ADDITIONS);
+ return h('section',{className:'band arrivals-band rolls-band',id:'rolls','aria-labelledby':'rolls-h'},h('div',{className:'wrap'},
+  h('div',{className:'sec-h'},h('div',null,h('h2',{id:'rolls-h'},'Wallpaper rolls'),h('p',null,'Explore tactile finishes and soft, natural textures for your walls.'))),
+  h('div',{className:'arrival-grid rolls-grid'},items.map(x=>h('article',{className:'arrival',key:x.name},h('img',{src:x.img,alt:x.alt,loading:'lazy'}),h('div',{className:'arrival-info'},h('small',null,x.label),h('h3',null,x.name),h('p',null,x.text)))))))}
+function OffersPage({copy,shop,open}){return h(React.Fragment,null,h('section',{className:'band offers-page','aria-labelledby':'op-h'},h('div',{className:'wrap'},
+ h('div',{className:'sec-h'},h('div',null,h('h1',{id:'op-h'},'Offers and trends'),h('p',null,'Everything you can save on right now, plus the looks that are leading the way in wall décor.')),h('button',{type:'button',className:'btn pri',onClick:()=>shop('all')},'Shop the collection')),
+ h('div',{className:'offer-grid'},OFFERS.map((o,k)=>h(OfferCard,{key:k,o,copy,shop}))),
+ h('div',{className:'perks'},[['Sample first','Order an A4 sample of any wallpaper for ₹99.'],['Preview on your wall','Upload a wall photo on the product page to see the pattern on it.'],['Roll calculator','Enter your wall size and we work out how many rolls you need.'],['Cash on delivery','Pay when it arrives, with 7-day returns on unused items.'],['Install help','A printed guide in every order, and installer help on request.']].map(([t,d])=>h('div',{key:t},h('h3',null,t),h('p',null,d)))),
+ h('p',{className:'note'},'Sample offers for this preview.'))),h(TrendsBand,{open,id:'trends-page'}))}
+
+function ProductModal({p,preset,onClose,onAdd}){
+ const sizes=sizesOf(p),wp=p.kind==='wallpaper',[size,setSize]=useState(preset||sizes[wp?0:1].id),[qty,setQty]=useState(1),[view,setView]=useState('room'),[mine,setMine]=useState(null),[cw,setCw]=useState('3.2'),[ch,setCh]=useState('2.7'),close=useRef();
+ const si=Math.max(0,sizes.findIndex(s=>s.id===size)),S=sizes[si],price=p.prices[si],mrp=mrpOf(price),off=Math.round((1-price/mrp)*100);
+ const wv=parseFloat(cw),hv=parseFloat(ch),ok=wv>0&&hv>0&&hv<=9.5&&wv<=60,drops=ok?Math.ceil(wv/.53):0,per=ok?Math.max(1,Math.floor(10/(hv+.1))):1,need=ok?Math.ceil(drops/per):0;
+ const useRolls=()=>{if(need%6===0){setSize('R6');setQty(need/6)}else if(need%3===0){setSize('R3');setQty(need/3)}else{setSize('R1');setQty(Math.min(20,need))}};
+ useEffect(()=>{const f=e=>{if(e.key==='Escape')onClose()};window.addEventListener('keydown',f);close.current&&close.current.focus();const o=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{window.removeEventListener('keydown',f);document.body.style.overflow=o}},[]);
+ useEffect(()=>()=>{if(mine)URL.revokeObjectURL(mine)},[mine]);
+ let vis;
+ if(!wp)vis=h('div',{className:'big'},h('img',{className:'stk',src:stickerSrc(p),alt:'',style:{width:(S.w/3.2*100)+'%'}}),SOFA);
+ else if(view==='mine'&&mine)vis=h('div',{className:'big'},h('div',{className:'mine',style:{backgroundImage:`url("${mine}")`},role:'img','aria-label':`${p.name} laid over your wall photo`},h('i',{style:{backgroundImage:`url("${p.swatch}")`}})));
+ else vis=h('div',{className:'big'},h('img',{src:view==='swatch'?p.swatch:p.room,alt:view==='swatch'?`${p.name} pattern close-up`:`${p.name} in a room`}));
+ const thumbs=[['room',p.room,'Room photo'],['swatch',p.swatch,'Pattern close-up']].concat(mine?[['mine',mine,'Your wall']]:[]);
+ return h('div',{className:'scrim',onMouseDown:e=>{if(e.target===e.currentTarget)onClose()}},h('div',{className:'modal',role:'dialog','aria-modal':true,'aria-labelledby':'pd-t'},
+  h('button',{type:'button',className:'x',onClick:onClose,'aria-label':'Close',ref:close},Icon.x),
+  h('div',{className:'pv'},vis,wp?h(React.Fragment,null,h('div',{className:'thumbs',role:'group','aria-label':'Photos'},thumbs.map(([k,s,l])=>h('button',{key:k,type:'button','aria-pressed':view===k,'aria-label':l,onClick:()=>setView(k)},h('img',{src:s,alt:''})))),
+    h('label',{className:'btn ghost sm file'},'See it on my wall',h('input',{type:'file',accept:'image/*',className:'sr',onChange:e=>{const f=e.target.files&&e.target.files[0];if(f){setMine(URL.createObjectURL(f));setView('mine')}}})),
+    view==='mine'&&h('p',null,'A quick preview: the pattern is laid over your whole photo.')):h('p',null,`Shown to scale above a 2.2 m sofa: ${S.dims}`)),
+  h('div',{className:'pi'},h('span',{style:{color:'var(--sage)',fontWeight:600,fontSize:14}},wp?'Wallpaper':'Wall sticker'),
+   h('h2',{id:'pd-t'},p.name),h('div',{className:'price'},fmt(price),h('s',null,'MRP '+fmt(mrp)),h('span',{className:'off'},off+'% off')),h('p',null,p.blurb),
+   h('fieldset',null,h('legend',null,wp?'Rolls':'Size'),sizes.map((s,i)=>h('label',{key:s.id,className:'size'},h('input',{type:'radio',name:'size-'+p.id,value:s.id,checked:s.id===size,onChange:()=>setSize(s.id)}),h('b',null,s.label),h('span',null,s.dims),h('em',null,fmt(p.prices[i]))))),
+   wp&&h('div',{className:'calc'},h('h3',null,'How many rolls do I need?'),h('div',{className:'cr'},
+     h('label',null,'Wall width (m)',h('input',{type:'number',inputMode:'decimal',min:.5,max:60,step:.1,value:cw,onChange:e=>setCw(e.target.value)})),
+     h('label',null,'Wall height (m)',h('input',{type:'number',inputMode:'decimal',min:.5,max:9.5,step:.1,value:ch,onChange:e=>setCh(e.target.value)}))),
+    h('output',{'aria-live':'polite'},ok?`${drops} drops of 53 cm, ${per} drop${per>1?'s':''} per roll: you need ${need} roll${need>1?'s':''}.`:'Enter the width and height of your wall.'),
+    ok&&h('button',{type:'button',className:'btn ghost sm',onClick:useRolls},`Use ${need} roll${need>1?'s':''}`)),
+   h('div',{className:'qrow'},h('span',null,'Quantity'),h(Qty,{value:qty,set:setQty,label:'Quantity'})),
+   h('button',{type:'button',className:'btn pri wide',onClick:()=>onAdd(p.id,size,qty)},'Add to Cart · '+fmt(price*qty)),
+   wp&&h('button',{type:'button',className:'btn ghost wide',onClick:()=>onAdd(p.id,'SAMPLE',1)},'Order an A4 sample · '+fmt(SAMPLE.price)),
+   h('p',{className:'dlv'},'Cash on delivery · 7-day returns · Ships in 3 to 5 days'),
+   h('ul',{className:'specs'},(wp?['53 cm wide, 10 m per roll','Peel-and-stick backing, no paste needed','Order one extra roll for pattern matching']:['Thin matte vinyl, cut around every shape','Peel-and-stick, with a printed install guide','Ships flat on one sheet']).map(t=>h('li',{key:t},t))))))}
+function Cart({items,setQty,remove,onClose}){
+ const ref=useRef(),[note,setNote]=useState(false),[code,setCode]=useState(''),[applied,setApplied]=useState(false),[msg,setMsg]=useState('');
+ const lines=items.filter(it=>byId(it.id)).map(it=>{const p=byId(it.id);if(it.size==='SAMPLE')return {...it,p,s:SAMPLE,unit:SAMPLE.price};const sz=sizesOf(p),si=Math.max(0,sz.findIndex(s=>s.id===it.size));return {...it,p,s:sz[si],unit:p.prices[si]}});
+ const sub=lines.reduce((a,l)=>a+l.unit*l.qty,0),disc=applied?Math.round(sub*.1):0,ship=!lines.length||sub-disc>=1999?0:99,total=sub-disc+ship;
+ useEffect(()=>{const f=e=>{if(e.key==='Escape')onClose()};window.addEventListener('keydown',f);ref.current&&ref.current.focus();return()=>window.removeEventListener('keydown',f)},[]);
+ const apply=e=>{e.preventDefault();if(code.trim().toUpperCase()==='BLOOM10'){setApplied(true);setMsg('BLOOM10 applied: 10% off.')}else{setApplied(false);setMsg('That code isn’t valid. Try BLOOM10.')}};
+ return h(React.Fragment,null,h('div',{className:'scrim',style:{zIndex:65},onMouseDown:onClose}),h('aside',{className:'drawer',role:'dialog','aria-modal':true,'aria-labelledby':'cart-h'},
+  h('div',{className:'dh'},h('h2',{id:'cart-h'},'Your cart'),h('button',{type:'button',className:'x',onClick:onClose,'aria-label':'Close cart',ref},Icon.x)),
+  lines.length?h('ul',{className:'dl'},lines.map(l=>h('li',{key:l.id+l.size,className:'li'},h('div',{className:'th'},l.p.kind==='wallpaper'?h('img',{src:l.p.swatch,alt:''}):h('img',{className:'stk',src:stickerSrc(l.p),alt:''})),
+   h('div',null,h('h3',null,l.p.name),h('p',null,(l.p.kind==='wallpaper'?'Wallpaper · ':'Wall sticker · ')+l.s.label+' · '+l.s.dims),h(Qty,{value:l.qty,set:q=>setQty(l.id,l.size,q),label:'Quantity for '+l.p.name}),h('div',null,h('button',{type:'button',className:'rmv',onClick:()=>remove(l.id,l.size)},'Remove'))),
+   h('div',{className:'lp'},fmt(l.unit*l.qty))))):h('div',{className:'dl'},h('p',{className:'empty'},'Your cart is empty. Pick a design from the collection.')),
+  h('div',{className:'df'},
+   h('form',{className:'promo',onSubmit:apply},h('label',{htmlFor:'promo',className:'sr'},'Promo code'),h('input',{id:'promo',placeholder:'Promo code',value:code,onChange:e=>setCode(e.target.value),autoComplete:'off'}),h('button',{type:'submit',className:'btn ghost sm'},'Apply')),
+   msg&&h('p',{role:'status'},msg),
+   h('div',{className:'tot'},h('div',null,h('span',null,'Subtotal'),h('span',null,fmt(sub))),disc>0&&h('div',null,h('span',null,'BLOOM10'),h('span',null,'−'+fmt(disc))),h('div',null,h('span',null,'Shipping'),h('span',null,ship?fmt(ship):'Free'))),
+   h('div',{className:'sub'},h('span',null,'Total'),h('span',null,fmt(total))),
+   h('p',null,'Free shipping above ₹1,999. Cash on delivery available.'),
+   h('button',{type:'button',className:'btn pri wide',disabled:!lines.length,onClick:()=>setNote(true)},'Checkout'),note&&h('p',{role:'status'},'Checkout is not connected in this preview.'))))}
+function Bar({onOffers}){const [i,setI]=useState(0);useEffect(()=>{if(REDUCE)return;const t=setInterval(()=>setI(x=>(x+1)%NEWS.length),4000);return()=>clearInterval(t)},[]);
+ return h('div',{className:'bar'},h('span',null,NEWS[i]),h('button',{type:'button',onClick:onOffers},'See all offers'))}
+function LoadChip(){const [pct,setPct]=useState(0);useEffect(()=>{if(REDUCE)return;const f=()=>{const d=FILMS.a.done+FILMS.b.done,n=FILMS.a.n+FILMS.b.n;setPct(Math.round(d/n*100))};FILMS.a.subs.add(f);FILMS.b.subs.add(f);return()=>{FILMS.a.subs.delete(f);FILMS.b.subs.delete(f)}},[]);
+ if(REDUCE||pct>=100)return null;return h('div',{className:'loadchip',role:'status'},`Loading rooms ${pct}%`,h('i',{'aria-hidden':true},h('b',{style:{width:pct+'%'}})))}
+
+/* ---------- app ---------- */
+function App(){
+ const mob=window.innerWidth<700,isOff=()=>window.location.hash==='#offers';
+ const [view,setView]=useState(()=>isOff()?'offers':'home');
+ const [room,setRoom]=useState('all'),[type,setType]=useState('all'),[open,setOpen]=useState(null),[drawer,setDrawer]=useState(false),[toast,setToast]=useState('');
+ const [cart,setCart]=useState(()=>{try{return JSON.parse(localStorage.getItem('wallbloom-cart-v2'))||[]}catch(e){return []}});
+ const pend=useRef(null);
+ useEffect(()=>{try{localStorage.setItem('wallbloom-cart-v2',JSON.stringify(cart))}catch(e){}},[cart]);
+ useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),2600);return()=>clearTimeout(t)},[toast]);
+ useEffect(()=>{const f=()=>{setView(isOff()?'offers':'home');window.scrollTo(0,0)};window.addEventListener('hashchange',f);return()=>window.removeEventListener('hashchange',f)},[]);
+ useEffect(()=>{if(view==='home'&&pend.current){const id=pend.current;pend.current=null;setTimeout(()=>{const el=document.getElementById(id);el&&el.scrollIntoView({behavior:'auto'})},120)}},[view]);
+ const go=(id,t)=>{if(t)setType(t);if(view!=='home'){pend.current=id;window.location.hash='';return}const el=document.getElementById(id);el&&el.scrollIntoView({behavior:REDUCE?'auto':'smooth'})};
+ const toOffers=()=>{window.location.hash='offers'};
+ const toTop=()=>{if(view!=='home')window.location.hash='';else window.scrollTo({top:0,behavior:REDUCE?'auto':'smooth'})};
+ const shop=t=>go('shop',t||'all');
+ const copy=code=>{const done=()=>setToast(`Code ${code} copied`),fail=()=>setToast(`Use code ${code} at checkout`);try{navigator.clipboard.writeText(code).then(done,fail)}catch(e){fail()}};
+ const add=(id,size,qty)=>{setCart(c=>{const i=c.findIndex(x=>x.id===id&&x.size===size);if(i<0)return [...c,{id,size,qty}];const n=c.slice();n[i]={...n[i],qty:Math.min(99,n[i].qty+qty)};return n});setOpen(null);setToast((size==='SAMPLE'?'Sample of ':'')+byId(id).name+' added to cart');setDrawer(true)};
+ const setQ=(id,size,q)=>setCart(c=>c.map(x=>x.id===id&&x.size===size?{...x,qty:q}:x));
+ const rem=(id,size)=>setCart(c=>c.filter(x=>!(x.id===id&&x.size===size)));
+ const count=cart.reduce((a,x)=>a+x.qty,0),openP=id=>setOpen({id});
+ const heroNode=h(React.Fragment,null,h('div',{className:'hero-kicker'},'Your room, reimagined'),h('h1',null,'One wall can',h('span',{className:'hero-cycle'},h('span',null,'change everything'),h('span',null,'warm a room'),h('span',null,'tell your story'),h('span',null,'change everything'))),h('p',null,'Wallpaper and wall stickers for every room in the house. Scroll to watch a bare wall become a finished room.'),
+  h('div',{className:'row'},h('button',{type:'button',className:'btn pri',onClick:()=>go('shop','wallpaper')},'Shop Wallpaper'),h('button',{type:'button',className:'btn lite',onClick:()=>go('shop','sticker')},'Shop Wall Stickers')),
+  h('div',{className:'hero-proof'},h('div',{className:'frames'},h('img',{src:FILMS.a.src(0),alt:'Bare living-room wall'}),h('img',{src:FILMS.a.src(FILMS.a.n-1),alt:'Living room finished with Garden Vine wallpaper'})),h('div',null,h('b',null,'Bare wall to finished room'),h('span',null,'A real transformation, frame by frame'))),
+  h('div',{className:'hint'},Icon.down,'Scroll to start'));
+ const stepNode=(k,t,d)=>h(React.Fragment,null,h('small',null,k),h('h2',null,t),h('p',null,d));
+ const home=h(React.Fragment,null,
+   REDUCE?h(StillChapter,{film:FILMS.a,first:true,label:'Living room',title:'See what one wall can change.',text:'Wallpaper and wall stickers for every room in the house.',product:byId('vine'),onLook:openP,beforeCap:'Before: the bare living-room wall',afterCap:'After: Garden Vine wallpaper'})
+    :h(Chapter,{film:FILMS.a,id:'living',label:'Living room: a bare wall becomes Garden Vine wallpaper',height:mob?'340vh':'460vh',product:byId('vine'),onLook:openP,next:'Keep scrolling for the bedroom',
+      chips:[['Bare wall',0],['Peel',.17],['Smooth',.36],['Living room',.74]],
+      steps:[{cls:'hero',win:[-1,0,.1,.16],node:heroNode},{cls:'step',win:[.17,.21,.32,.36],node:stepNode('Living room · step 1','Peel the backing','Each roll is peel-and-stick. Start at the top and peel as you go.')},{cls:'step',win:[.37,.41,.64,.69],node:stepNode('Living room · step 2','Smooth it on','Run a smoothing tool from the centre out to push the air to the edges.')}],lookWin:[.78,.86,2,3]}),
+   h(NewArrivals),
+   h(RollsBand),
+   REDUCE?h(StillChapter,{film:FILMS.b,label:'Bedroom',title:'The bedroom, strip by strip',text:'Terracotta Arches goes up in 53 cm drops, then the room moves in.',product:byId('arches'),onLook:openP,beforeCap:'Before: the bare bedroom wall',afterCap:'After: Terracotta Arches wallpaper'})
+    :h(Chapter,{film:FILMS.b,id:'bedroom',label:'Bedroom: Terracotta Arches wallpaper goes up strip by strip',height:mob?'280vh':'380vh',product:byId('arches'),onLook:openP,next:'Next: offers and the rest of the house',
+      chips:[['Strips',0],['Full wall',.36],['Bedroom',.55]],
+      steps:[{cls:'step',win:[-1,0,.36,.42],node:stepNode('Bedroom','Strip by strip','Each drop is 53 cm wide and lines up edge to edge, so the arches carry across the wall.')},{cls:'step',win:[.47,.52,.68,.74],node:stepNode('Bedroom','Then the room moves in','Bold arches behind a soft linen bed and rattan pendants.')}],lookWin:[.76,.84,2,3]}),
+   h(OffersBand,{copy,shop,toOffers}),
+   h(Walk,{open:openP}),
+   h(TrendsBand,{open:openP,id:'trends'}),
+   h(Hang,{open:openP}),
+   h(Rooms,{room,setRoom}),
+   h(Shop,{room,setRoom,open:openP}));
+ return h(React.Fragment,null,
+  h('header',{className:'top'},h(Bar,{onOffers:toOffers}),h('div',{className:'hrow'},
+   h('button',{type:'button',className:'logo',onClick:toTop,'aria-label':'Vaigai, home'},Icon.logo,'Vaigai'),
+   h('nav',{className:'nav','aria-label':'Main'},h('button',{type:'button',onClick:()=>go('new-arrivals')},'New Arrivals'),h('button',{type:'button',onClick:toOffers,'aria-current':view==='offers'?'page':undefined},'Offers'),h('button',{type:'button',onClick:()=>go('trends')},'Trends'),h('button',{type:'button',onClick:()=>go('rooms')},'Rooms'),h('button',{type:'button',onClick:()=>go('shop','wallpaper')},'Wallpaper'),h('button',{type:'button',onClick:()=>go('office')},'Corporate')),
+   h('button',{type:'button',className:'btn pri shopb',onClick:()=>go('shop','all')},'Shop the collection'),
+   h('button',{type:'button',className:'cartb',onClick:()=>setDrawer(true),'aria-label':`Cart, ${count} item${count===1?'':'s'}`},Icon.bag,count>0&&h('b',null,count)))),
+  h('main',null,view==='offers'?h(OffersPage,{copy,shop,open:openP}):home),
+  h('footer',{className:'band',id:'office'},h('div',{className:'wrap'},h('span',null,'Vaigai · wallpaper and wall stickers'),h('span',null,'Corporate Office · India'))),
+  view==='home'&&h(LoadChip),
+  open&&h(ProductModal,{key:open.id,p:byId(open.id),preset:open.size,onClose:()=>setOpen(null),onAdd:add}),
+  drawer&&h(Cart,{items:cart,setQty:setQ,remove:rem,onClose:()=>setDrawer(false)}),
+  toast&&h('div',{className:'toast',role:'status'},toast))}
+
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+}
+</script>
+</body>
+</html>
